@@ -1,20 +1,19 @@
 #! /bin/bash
 
-if [[ $# -ne 1 || ! "$1" =~ ^[0-9]+$ ]]; then
+if [[ $# -ne 1 ]]; then
   echo "Usage ./new.sh {day}"
   exit 1
 fi
 
-YEAR=2026
-DAY="$(printf '%02d' "$((10#$1))")"
-DIR="${YEAR}/day-${DAY}"
-TEMPLATE="$(dirname "$0")/templates/main.go.tmpl"
+source "$(dirname "$0")/env.sh"
+
+TEMPLATE="${ROOT}/templates/${PROG_LANG}.tmpl"
 
 mkdir -p "${DIR}"
 
 for PART in 1 2; do
-  if [[ ! -e "${DIR}/day-${DAY}-${PART}.go" ]]; then
-    sed "s|{{INPUT}}|./${DIR}/test-${PART}.txt|" "${TEMPLATE}" >"${DIR}/day-${DAY}-${PART}.go"
+  if [[ ! -e "${DIR}/day-${DAY}-${PART}.${EXT}" ]]; then
+    sed "s|{{INPUT}}|./${DIR}/test-${PART}.txt|" "${TEMPLATE}" >"${DIR}/day-${DAY}-${PART}.${EXT}"
   fi
 done
 

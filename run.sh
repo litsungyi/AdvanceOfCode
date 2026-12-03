@@ -1,12 +1,22 @@
 #! /bin/bash
 
-if [[ $# -ne 2 || ! "$1" =~ ^[0-9]+$ ]]; then
+if [[ $# -ne 2 ]]; then
   echo "Usage ./run.sh {day} {part}"
   exit 1
 fi
 
-YEAR=2026
-DAY="$(printf '%02d' "$((10#$1))")"
-PART="$2"
+source "$(dirname "$0")/env.sh"
 
-go run "./${YEAR}/day-${DAY}/day-${DAY}-${PART}.go"
+PART="$2"
+FILE="./${DIR}/day-${DAY}-${PART}.${EXT}"
+BIN="${TMPDIR:-/tmp}/aoc-${YEAR}-${DAY}-${PART}"
+
+case "${PROG_LANG}" in
+python) python3 "${FILE}" ;;
+go) go run "${FILE}" ;;
+ruby) ruby "${FILE}" ;;
+node) node "${FILE}" ;;
+elixir) elixir "${FILE}" ;;
+cpp) g++ -std=c++20 -O2 -o "${BIN}" "${FILE}" && "${BIN}" ;;
+rust) rustc -O -o "${BIN}" "${FILE}" && "${BIN}" ;;
+esac

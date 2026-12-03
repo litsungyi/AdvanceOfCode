@@ -1,0 +1,18 @@
+#include <fstream>
+#include <iostream>
+#include <string>
+
+int main() {
+  std::ifstream input("{{INPUT}}");
+  if (!input) {
+    std::cerr << "cannot open {{INPUT}}\n";
+    return 1;
+  }
+
+  std::string line;
+  while (std::getline(input, line)) {
+  }
+
+  std::cout << "\n";
+  return 0;
+}
