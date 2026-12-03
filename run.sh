@@ -1,13 +1,12 @@
 #! /bin/bash
 
-if [[ $# -ne 2 ]]
-then
-    echo "Usage ./run.sh {day-with-prefix-0} {part}"
-    exit 1
+if [[ $# -ne 2 || ! "$1" =~ ^[0-9]+$ ]]; then
+  echo "Usage ./run.sh {day} {part}"
+  exit 1
 fi
 
-YEAR=2023
-DAY="$1"
+YEAR=2026
+DAY="$(printf '%02d' "$((10#$1))")"
 PART="$2"
 
-pyenv exec python "./${YEAR}/day-${DAY}/day-${DAY}-${PART}.py"
+go run "./${YEAR}/day-${DAY}/day-${DAY}-${PART}.go"

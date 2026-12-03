@@ -1,12 +1,12 @@
 #! /bin/bash
 
-if [[ $# -ne 1 ]]; then
-  echo "Usage ./new.sh {day-with-prefix-0}"
+if [[ $# -ne 1 || ! "$1" =~ ^[0-9]+$ ]]; then
+  echo "Usage ./new.sh {day}"
   exit 1
 fi
 
 YEAR=2026
-DAY="$1"
+DAY="$(printf '%02d' "$((10#$1))")"
 DIR="${YEAR}/day-${DAY}"
 TEMPLATE="$(dirname "$0")/templates/main.go.tmpl"
 
