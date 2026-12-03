@@ -1,0 +1,88 @@
+# top-most EditorConfig file
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Go source files
+[*.go]
+indent_style = tab
+indent_size = 4
+
+[templates/go.tmpl]
+indent_style = tab
+indent_size = 4
+
+# Python source files (PEP 8)
+[{*.py,templates/python.tmpl}]
+indent_style = space
+indent_size = 4
+
+# Node source files
+[{*.{js,mjs,cjs},templates/node.tmpl}]
+indent_style = space
+indent_size = 2
+
+# C++ source files
+[{*.{cpp,cc,cxx,h,hpp},templates/cpp.tmpl}]
+indent_style = space
+indent_size = 2
+
+# Elixir source files
+[{*.{ex,exs},templates/elixir.tmpl}]
+indent_style = space
+indent_size = 2
+
+# Ruby source files
+[{*.rb,Gemfile,Rakefile,templates/ruby.tmpl}]
+indent_style = space
+indent_size = 2
+
+# Rust source files (rustfmt default)
+[{*.rs,templates/rust.tmpl}]
+indent_style = space
+indent_size = 4
+
+# Go module management files
+[go.{mod,sum}]
+indent_style = tab
+indent_size = 4
+
+[*.proto]
+indent_style = space
+indent_size = 2
+
+# Configuration and Data files (JSON and YAML/YML)
+[*.{json,yaml,yml}]
+indent_style = space
+indent_size = 2
+
+# Documentation files (Markdown)
+[*.md]
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = false
+
+# DevOps and Deployment configurations
+[{Dockerfile,dockerfile,docker-compose.yml,Dockerfile*,dockerfile*}]
+indent_style = space
+indent_size = 4
+
+# Environment configurations
+[*.env*]
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = false
+
+# Shell scripts and Environment files
+[*.sh]
+indent_style = space
+indent_size = 2
+
+[*.ps1]
+indent_style = space
+indent_size = 4
+end_of_line = crlf
