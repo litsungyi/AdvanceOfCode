@@ -13,7 +13,7 @@ mkdir -p "${DIR}"
 
 for PART in 1 2; do
   if [[ ! -e "${DIR}/day-${DAY}-${PART}.${EXT}" ]]; then
-    sed "s|{{INPUT}}|./${DIR}/test-${PART}.txt|" "${TEMPLATE}" >"${DIR}/day-${DAY}-${PART}.${EXT}"
+    sed "s|{{INPUT}}|./${DIR}/input.txt|" "${TEMPLATE}" >"${DIR}/day-${DAY}-${PART}.${EXT}"
   fi
 done
 

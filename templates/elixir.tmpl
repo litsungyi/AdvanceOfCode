@@ -1,6 +1,6 @@
 "{{INPUT}}"
-|> File.read!()
-|> String.split("\n")
+|> File.stream!()
+|> Stream.map(&String.trim_trailing(&1, "\n"))
 |> Enum.each(fn _line -> nil end)
 
 IO.puts("")
