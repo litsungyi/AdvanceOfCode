@@ -50,7 +50,7 @@ func main() {
 		panic(err)
 	}
 
-	totalMove := 0
+	totalMove := 1
 	nextOffset := 0
     for index := range counts {
         if (counts[index] == 0) {
@@ -61,6 +61,8 @@ func main() {
 		totalMove = totalMove + (counts[index] - 1) * Max + nextOffset
 		nextOffset = Max - 1
 	}
+	totalMove = totalMove + nextOffset
 	fmt.Println(totalMove)
 	fmt.Println()
 }
+
